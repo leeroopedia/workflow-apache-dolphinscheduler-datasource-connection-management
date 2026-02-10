@@ -1,0 +1,49 @@
+# Datasource Connection Management Configuration
+#
+# This file configures the connection management system including
+# pool sizing, cache behavior, and security settings.
+
+# Connection pool defaults (applied per datasource)
+pool:
+  min_idle: 5             # Minimum idle connections in pool
+  max_active: 50          # Maximum total connections in pool
+  timeout_seconds: 30     # Wait time for connection from pool
+  recycle_seconds: 3600   # Recycle connections after this many seconds
+  validation_query: null  # Override per-driver validation query (null = use default)
+
+# Client cache configuration (Guava Cache equivalent)
+cache:
+  max_size: 100           # Maximum number of cached pooled clients
+  ttl_seconds: 86400      # Cache entry TTL (24 hours)
+
+# Password encryption
+encryption:
+  enabled: false          # Set to true to enable password obfuscation
+  salt: "!@#$%^&*"        # Salt prefix for password encoding
+
+# Example datasource definitions
+# Use these with scripts/manage_datasource.py --config
+datasources:
+  example_mysql:
+    db_type: MYSQL
+    name: "My MySQL Database"
+    host: "localhost"
+    port: 3306
+    database: "mydb"
+    user_name: "root"
+    password: "password"
+    other:
+      useSSL: "false"
+      serverTimezone: "UTC"
+      characterEncoding: "UTF-8"
+
+  example_postgresql:
+    db_type: POSTGRESQL
+    name: "My PostgreSQL Database"
+    host: "localhost"
+    port: 5432
+    database: "mydb"
+    user_name: "postgres"
+    password: "password"
+    other:
+      sslmode: "prefer"

@@ -1,0 +1,22 @@
+# Database drivers
+psycopg2-binary>=2.9.0
+mysql-connector-python>=8.0.0
+# pymssql>=2.2.0          # Uncomment for SQL Server support
+# cx_Oracle>=8.0.0        # Uncomment for Oracle support
+# clickhouse-driver>=0.2.0 # Uncomment for ClickHouse support
+
+# Connection pooling
+sqlalchemy>=2.0.0
+
+# Caching
+cachetools>=5.3.0
+
+# Configuration
+pyyaml>=6.0
+
+# Utilities
+cryptography>=41.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
